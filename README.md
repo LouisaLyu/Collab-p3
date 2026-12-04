@@ -10,6 +10,12 @@ Bagtrace is a mobile-first web app for photographing checked baggage, comparing 
 
 The development server only listens on the local machine. For phone testing, serve the static app over HTTPS. The app shell is cached after the first successful online load. On the same browser and origin, records, original images, thumbnails, drafts, and ratings are stored in IndexedDB. Clearing browser site data removes them. Claim and tracker pages need a connection.
 
+## GitHub Pages
+
+In the repository, open **Settings → Pages** and set **Build and deployment → Source** to **GitHub Actions**. Push to `main` to run the Pages workflow. GitHub Actions runs `npm run check` and `npm run build`, then publishes the generated `dist/` folder at [louisalyu.github.io/Collab-p3/](https://louisalyu.github.io/Collab-p3/). Commit the source and workflow files. `dist/` is generated and ignored by Git.
+
+The site uses relative asset URLs and hash navigation, so the same output works at `/Collab-p3/` without a custom base URL or route redirects.
+
 ## Try the main flows
 
 - **Before check-in** — Document a bag, import a photo, save a draft, then reopen and finish it. Refresh offline and open the same record from My Bags.
